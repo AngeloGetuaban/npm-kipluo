@@ -1,0 +1,107 @@
+/*
+ * @kipluo/core styles for Tailwind CSS v4.
+ * Import once, after Tailwind, in your global stylesheet:
+ *
+ *   @import "tailwindcss";
+ *   @import "@kipluo/core/kipluo.css";
+ *
+ * Every value sits behind :where(), so any variable you define yourself wins.
+ * Works with shadcn/ui themes: components read --card, --border, --foreground, --muted and friends.
+ */
+
+@theme inline {
+  --color-success: var(--success);
+  --color-gumball: var(--gumball);
+  --color-ink: var(--ink);
+  --color-kp-fill: var(--kp-fill, var(--card));
+  --color-kp-outline: var(--kp-outline, var(--edge));
+  --color-kp-border: var(--kp-outline, var(--border));
+}
+
+:where(:root) {
+  --ink: var(--foreground);
+  --edge: var(--foreground);
+  --gumball: #ffc83d;
+  --success: #1d8f5a;
+}
+
+/* Style presets. Set data-kstyle="minimal" or "mono" on any element (or use <KipluoTheme style>). */
+:where(:root),
+:where([data-kstyle="playful"]) {
+  --kp-stroke: 3;
+  --kp-line: var(--foreground);
+  --kp-accent: var(--gumball);
+  --kp-accent-ink: #1f1b3d;
+  --kp-ok: var(--success);
+  --kp-bad: var(--destructive);
+  --kp-track: var(--secondary);
+}
+:where([data-kstyle="minimal"]) {
+  --kp-stroke: 1.5;
+  --kp-line: var(--muted-foreground);
+  --kp-accent: var(--ring);
+  --kp-accent-ink: #ffffff;
+  --kp-ok: var(--success);
+  --kp-bad: var(--destructive);
+  --kp-track: var(--muted);
+}
+:where([data-kstyle="mono"]) {
+  --kp-stroke: 2;
+  --kp-line: var(--foreground);
+  --kp-accent: var(--foreground);
+  --kp-accent-ink: var(--background);
+  --kp-ok: var(--foreground);
+  --kp-bad: var(--foreground);
+  --kp-track: var(--muted);
+}
+
+/* Outline + hard offset shadow. Override with --kp-outline, --kp-shadow, --kp-shadow-pressed. */
+@utility toy-edge {
+  border: 1.5px solid var(--kp-outline, var(--edge));
+  box-shadow: var(--kp-shadow, 4px 4px 0 0 var(--kp-outline, var(--edge)));
+}
+@utility toy-press {
+  transition: transform 120ms ease, box-shadow 120ms ease;
+  &:active {
+    transform: translate(var(--kp-press-x, 3px), var(--kp-press-y, 3px));
+    box-shadow: var(--kp-shadow-pressed, 1px 1px 0 0 var(--kp-outline, var(--edge)));
+  }
+}
+/* Variable-font axes used by the Kipluo site font (Recursive). Harmless with other fonts. */
+@utility font-casual {
+  font-variation-settings: "CASL" 1, "MONO" 0;
+}
+@utility font-code {
+  font-variation-settings: "MONO" 1, "CASL" 0;
+}
+
+/* Loader and feedback keyframes. */
+@keyframes kp-orbit { to { transform: rotate(360deg); } }
+@keyframes kp-wiggle { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(6px); } }
+@keyframes kp-flame { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(0.6); } }
+@keyframes kp-blink { 50% { opacity: 0.25; } }
+@keyframes kp-sway { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+@keyframes kp-draw { from { stroke-dashoffset: 24; } to { stroke-dashoffset: 0; } }
+@keyframes kp-char-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes kp-draw-in { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes kp-ripple-out { 0% { transform: scale(1); opacity: 0.6; } 100% { transform: scale(1.55); opacity: 0; } }
+@keyframes kp-bounce-in { 0% { transform: scale(0.6); } 55% { transform: scale(1.12); } 75% { transform: scale(0.96); } 100% { transform: scale(1); } }
+.kp-draw { stroke-dashoffset: 1; animation: kp-draw-in 420ms cubic-bezier(.65, 0, .35, 1) var(--kp-draw-delay, 0ms) forwards; }
+.kp-ripple { transform-origin: 50px 50px; animation: kp-ripple-out 700ms ease-out 520ms both; }
+.kp-bounce { animation: kp-bounce-in 520ms cubic-bezier(.3, 1.4, .5, 1) both; }
+.kp-mat {
+  background-color: var(--kp-fill, var(--card));
+  background-image: radial-gradient(color-mix(in oklab, var(--foreground) 14%, transparent) 1px, transparent 1.2px);
+  background-size: 16px 16px;
+  background-position: -1px -1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kp-draw,
+  .kp-ripple,
+  .kp-bounce,
+  [style*="kp-"] {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

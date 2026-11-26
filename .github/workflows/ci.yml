@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: "@kipluo/core: install, typecheck, build"
+        working-directory: packages/core
+        run: |
+          npm ci --no-audit --no-fund
+          npm run typecheck
+          npm run build
+          npm pack --dry-run
+      - name: "kipluo CLI: runs"
+        working-directory: packages/cli
+        run: |
+          node bin/kipluo.mjs --version
+          node bin/kipluo.mjs --help
+          npm pack --dry-run

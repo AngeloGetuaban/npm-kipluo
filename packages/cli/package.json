@@ -1,0 +1,40 @@
+{
+  "name": "kipluo",
+  "version": "0.2.0",
+  "description": "Install Kipluo components (spring physics, gestures and sound for React) into your project as editable source.",
+  "license": "MIT",
+  "author": "Kipluo",
+  "homepage": "https://kipluo.com/docs",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AngeloGetuaban/npm-kipluo.git",
+    "directory": "packages/cli"
+  },
+  "bugs": "https://github.com/AngeloGetuaban/npm-kipluo/issues",
+  "keywords": [
+    "kipluo",
+    "react",
+    "components",
+    "cli",
+    "shadcn",
+    "animation",
+    "spring",
+    "physics",
+    "ui"
+  ],
+  "type": "module",
+  "bin": {
+    "kipluo": "bin/kipluo.mjs"
+  },
+  "files": [
+    "bin",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.17"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
