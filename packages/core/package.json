@@ -1,6 +1,6 @@
 {
   "name": "@kipluo/core",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Spring physics, gesture helpers, synthesized spatial sound and theming for Kipluo components. Works with React 18+.",
   "license": "MIT",
   "author": "Kipluo",
